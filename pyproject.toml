@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rename-tool-yjh9999"
+version = "2.0.0"
+description = "A safe Windows batch rename tool with live preview, transactions and undo"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = {text = "MIT"}
+authors = [{name = "YJH9999"}]
+dependencies = ["customtkinter>=5.2.2,<6"]
+
+[project.scripts]
+rename-tool = "rename_app.__main__:main"
+
+[project.gui-scripts]
+rename-tool-gui = "rename_app.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rename_app = ["resources/*.ico", "resources/*.png"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["gui: requires a desktop Windows session"]

@@ -1,0 +1,6 @@
+# Git handles text normalization; Windows scripts keep CRLF when checked out.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+*.png binary
+*.ico binary

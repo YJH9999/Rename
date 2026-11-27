@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Packaging and installers
+build/
+dist/
+release/
+*.spec.bak
+
+# IDE and local configuration
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and local test artifacts
+*.log
+*.tmp
+*.bak
+*.old
+
+# Credentials and signing material (never commit)
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+**/secrets/
+
+# Local OS/application data
+RenameTool/
