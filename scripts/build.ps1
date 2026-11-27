@@ -12,8 +12,13 @@ Set-Location $Root
 $Python = Join-Path $Root ".venv\Scripts\python.exe"
 
 if (-not (Test-Path $Python)) {
-    & python -m venv .venv
-    if ($LASTEXITCODE -ne 0) { throw "Unable to create virtual environment." }
+    if ($NoBootstrap) {
+        # CI installs dependencies into the active interpreter instead of a new empty venv.
+        $Python = (Get-Command python).Source
+    } else {
+        & python -m venv .venv
+        if ($LASTEXITCODE -ne 0) { throw "Unable to create virtual environment." }
+    }
 }
 if (-not $NoBootstrap) {
     & $Python -m pip install --disable-pip-version-check -r requirements-dev.txt
